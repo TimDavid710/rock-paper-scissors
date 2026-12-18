@@ -1,10 +1,12 @@
+// Defining global variables
+let humanScore = 0;
+let computerScore = 0;
 function main (){
-
-    let humanScore = 0;
-    let computerScore = 0;
 
     let computerChoice = getComputerChoice();
     let humanChoice = getHumanChoice();
+
+    playRound(humanChoice,computerChoice);
     
 
     
@@ -43,7 +45,41 @@ function getHumanChoice(){
         return "scissors";
     }
 }
+function playRound(humanChoice, computerChoice) {
+    let message;
+    if (humanChoice === computerChoice){
+        message = "it\'s a tie";
+    }
 
+    else if (humanChoice === "rock" && computerChoice === "scissors"){
+        humanScore += 1;
+        message = "You win! rock beats scissors";
+    }
+    else if (humanChoice === "scissors" && computerChoice === "rock"){
+        computerScore += 1;
+        message = "You lose! rock beats scissors";
+    }
+
+    else if (humanChoice === "scissors" && computerChoice === "paper"){
+        humanScore += 1;
+        message = "You win! scissors beat paper";
+    }
+    else if (humanChoice === "paper" && computerChoice === "scissors"){
+        computerScore += 1;
+        message = "You lose! scissors beat paper";
+    }
+
+    else if (humanChoice === "paper" && computerChoice === "rock"){
+        humanScore += 1;
+        message = "You win! paper beats rock";
+    }
+    else if (humanChoice === "rock" && computerChoice === "paper"){
+        computerScore += 1;
+        message = "You lose! paper beats rock";
+    }
+
+    console.log(message);
+}
 
 
 main();

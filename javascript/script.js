@@ -1,5 +1,8 @@
 function main (){
 
+    let humanScore = 0;
+    let computerScore = 0;
+
     let computerChoice = getComputerChoice();
     let humanChoice = getHumanChoice();
     
@@ -7,7 +10,7 @@ function main (){
     
         
     console.log(`This is computer choice: ${computerChoice}`);
-     console.log(`This is human choice: ${humanChoice}`);
+    console.log(`This is human choice: ${humanChoice}`);
     
 
 }
